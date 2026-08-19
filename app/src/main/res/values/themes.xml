@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Compose draws every pixel of this app's own chrome, so the XML theme exists for exactly
+      one job: the window background the framework paints before the first frame. Getting it
+      wrong is a white flash on every cold start in dark mode.
+
+      Material (not MaterialComponents / AppCompat) because nothing here inflates an AppCompat
+      view, and NoActionBar because the whole point of the app is that there is no chrome.
+    -->
+    <style name="Theme.K4yCode" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background_light</item>
+        <item name="android:colorBackground">@color/window_background_light</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

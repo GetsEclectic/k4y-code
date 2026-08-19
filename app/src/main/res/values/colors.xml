@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The first account's accent, and the app icon's coral. It is duplicated from
+         AccountPalette.COLORS[0], which is what Compose, the recents-card TaskDescription and
+         the runtime-drawn shortcut icons read; this copy exists because the launcher icon is
+         resolved by the framework before any of our code runs. Keep the two in sync.
+
+         The other accents have no resource copy: the shortcut icons that needed one are drawn
+         at runtime now (AccountShortcuts), because an account created after the build cannot
+         have a resource. AccountPalette is the single source of truth for all of them. -->
+    <color name="account_a_accent">#FFD97757</color>
+
+    <color name="launcher_background">#FF1F1E1D</color>
+
+    <color name="window_background_light">#FFFFFFFF</color>
+    <color name="window_background_dark">#FF1F1E1D</color>
+</resources>

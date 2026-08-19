@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>K4y Code self-test (no control row)</title>
+</head>
+<body>
+<!-- The other half of the menu contract, and the reason it needs a page of its own.
+     `code.html` reproduces claude.ai/code's bottom control row, so the injected button mounts
+     there and the app deliberately hides its native fallback pill - exactly one entry point, never
+     two. This page reproduces the OPPOSITE case: a /code page with no permission-mode control at
+     all, which is what claude.ai's logged-out and session-list screens actually look like. Here the
+     injected button must NOT mount and the native pill MUST appear.
+
+     Without this file the pill was untestable. `ccm_viewport_probe.py --menu-check` looked for the
+     pill on `code.html`, where suppressing it is correct behaviour, so it reported FAIL on a
+     healthy build (measured 2026-08-17, versionCode 14) while covering nothing. The pill is the
+     app's safety net for any claude.ai restructure that breaks the DOM hook, and an unverified
+     safety net is precisely how the last two menu placements reached Ben broken.
+
+     So: no control on this page may look like a model selector to ccm-menu-button.js - nothing
+     whose entire text is a model name and a number ("Opus 5", "Fable 5"). MenuButtonFixtureTest
+     pins that, because a stray one added here later would silently mount the button and turn the
+     pill assertion into a false failure again. -->
+<h1 id="ccm-selftest-title">K4y Code self-test</h1>
+<p id="ccm-nodock-note">No control row on this page. The native menu pill is the entry point here.</p>
+<pre id="ccm-report">running...</pre>
+
+<script>
+  window.__seenShim = (typeof window.GM_addStyle === 'function');
+  window.addEventListener('DOMContentLoaded', function () {
+    var report = {
+      seenShimAtParseTime: window.__seenShim,
+      inject: window.__ccmInject || null,
+      marker: window.__ccmMarker || null,
+      styleEl: !!window.__ccmStyleEl,
+      flags: window.__ccmFlags || null
+    };
+    document.getElementById('ccm-report').textContent = JSON.stringify(report, null, 2);
+    console.log('CCM_SELFTEST ' + JSON.stringify(report));
+  });
+
+  // Report the button's absence positively, so the probe can tell "correctly did not mount" apart
+  // from "the fourth script never ran at all" - two very different states that both leave the DOM
+  // without a button. The script's own `CCM_MENUBTN mounted=false reason=no-model-control` line is
+  // the other half of that pair.
+  setTimeout(function () {
+    console.log('CCM_SELFTEST_NODOCK button=' +
+      (document.getElementById('k4y-menu-button') ? 'present' : 'absent'));
+  }, 3000);
+</script>
+</body>
+</html>

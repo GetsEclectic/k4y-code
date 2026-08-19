@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">K4y Code</string>
+
+    <!-- The per-account shortcut labels that used to live here are gone with the static
+         shortcuts. AccountShortcuts builds the labels at runtime from the roster, because an
+         account that did not exist at build time cannot have a string resource. -->
+</resources>

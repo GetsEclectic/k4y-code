@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive-icon foreground: the pixel-art alien claude.ai/code draws above the composer,
+  in Claude's coral accent. Twelve cells wide by eight tall at 5.2dp a cell, centred on
+  the 108dp canvas, which puts the farthest cell corner at 32.9dp - just inside the 33dp
+  radius of the 66dp safe circle, so no launcher mask can clip a leg.
+
+  The grid is transcribed from the Lottie SVG the web client actually renders, not read
+  off a screenshot: flat-topped head, eyes at columns 3 and 8, a full-width shoulder row
+  pair, and four legs. There are no antennae.
+
+  One path, default nonZero fill, cells merged into maximal rectangles. Merged rects in a
+  single path rasterise as their union, so touching cells show no antialiased seam; the
+  two eyes are simply cells that were never emitted, enclosed on all four sides, which is
+  why they read as holes in the monochrome layer too.
+
+  Regenerated from the grid in scratch/alien_icon.py - edit the grid, not the path data.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="@color/account_a_accent"
+        android:pathData="M33.2,33.2h41.6v5.2h-41.6zM33.2,38.4h5.2v5.2h-5.2zM43.6,38.4h20.8v5.2h-20.8zM69.6,38.4h5.2v5.2h-5.2zM22.8,43.6h62.4v10.4h-62.4zM33.2,54h41.6v10.4h-41.6zM33.2,64.4h5.2v10.4h-5.2zM43.6,64.4h5.2v10.4h-5.2zM59.2,64.4h5.2v10.4h-5.2zM69.6,64.4h5.2v10.4h-5.2z" />
+</vector>

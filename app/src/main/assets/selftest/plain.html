@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>plain</title></head>
+<body>
+<!-- Instrumentation fixture. No CSP, so GM_addStyle's normal <style> path is exercised. -->
+<div id="target">target</div>
+<script>window.__seenShim = (typeof window.GM_addStyle === 'function');</script>
+</body>
+</html>

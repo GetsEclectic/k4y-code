@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Dictation and camera/screen attachments are first-class on claude.ai/code, and a
+         WebChromeClient permission request cannot be granted unless the app itself holds the
+         permission. Both are runtime-requested on demand, never at startup. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- allowBackup=false is load-bearing, not boilerplate: the app's entire state is two
+         signed-in cookie jars, and neither cloud backup nor device-to-device transfer is a
+         place they belong. -->
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.K4yCode"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name="com.k4y.code.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:enableOnBackInvokedCallback="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|locale|layoutDirection"
+            android:theme="@style/Theme.K4yCode">
+
+            <!-- The launcher shortcuts are DYNAMIC (see AccountShortcuts), not the two static
+                 ones this app shipped with: a static <shortcut> is a build-time constant, and
+                 the account roster is not one any more. Dynamic shortcuts are built from real
+                 Intents, which carry the account as a plain extra - the private per-account
+                 actions the static ones needed are gone, kept resolvable in MainActivity only
+                 so a shortcut pinned under the old build still opens the right account. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- style-src 'none' blocks the injected <style> element outright, which is what forces
+     GM_addStyle onto its constructed-CSSStyleSheet + adoptedStyleSheets fallback. That path
+     has no other way to be exercised, so this fixture is the only thing standing between it
+     and silent rot. -->
+<meta http-equiv="Content-Security-Policy" content="style-src 'none'">
+<title>csp</title>
+</head>
+<body>
+<div id="target">target</div>
+<script>window.__seenShim = (typeof window.GM_addStyle === 'function');</script>
+</body>
+</html>

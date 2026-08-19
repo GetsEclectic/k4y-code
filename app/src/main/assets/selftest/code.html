@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>K4y Code self-test</title>
+</head>
+<body>
+<!-- Served through WebViewAssetLoader at
+     https://appassets.androidplatform.net/code/selftest/code.html - the /code/ prefix is the
+     point, because it is what makes the wrapped userscript's path guard let the script run.
+     Same three-script pipeline as the real thing, no network and no login, which is what makes
+     it a deterministic gate. Launch with: adb shell am start -n com.k4y.code/.MainActivity
+     --es ccm_selftest 1 -->
+<h1 id="ccm-selftest-title">K4y Code self-test</h1>
+<div role="menuitem" id="ccm-probe">probe row</div>
+<pre id="ccm-report">running...</pre>
+
+<!-- A stand-in for claude.ai/code's bottom control row, copied from what Ben's phone actually
+     renders: a short permission-mode label on the left, then the model selector, the effort
+     control and an icon-only button grouped together on the right. Every one of those details is
+     load-bearing for the hook in ccm-menu-button.js, which anchors on the MODEL group and inserts
+     to its left:
+
+     - the mode reads "Auto", not "Auto mode". versionCode 16 hooked the long labels, Ben's row
+       said "Auto", nothing matched and the fallback pill came back. The fixture says what his
+       phone says so that class of miss fails here instead of on his phone.
+     - the mode control is deliberately NOT named by the script, so the fixture must keep a
+       non-model control to the left or "before the model group" and "between the mode and the
+       model" stop being the same placement.
+     - the icon-only button has no text to classify, which is the one thing allowed inside the
+       model group besides the model and the effort control.
+
+     Without this page the emulator could never exercise the button at all: the live site here is
+     the logged-out /login page (see LIVE_PATH in ccm_app_gate.py), which has no composer and no
+     control row, and the last two menu placements both shipped broken precisely because nothing
+     automated had ever touched the control. -->
+<div id="ccm-mock-dock">
+  <button type="button" id="ccm-mock-mode"><span>Auto</span></button>
+  <span id="ccm-mock-model">
+    <button type="button">Opus 5</button><button type="button">High</button><button
+      type="button" id="ccm-mock-icon" aria-label="thinking"></button>
+  </span>
+</div>
+<style>
+  #ccm-mock-dock {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 8px; font: 13px sans-serif; background: #eee;
+  }
+</style>
+<script>
+  // Recorded at PARSE time. If the prelude ran at document-start this is already true by the
+  // time this inline script executes, which is the ordering the whole design depends on.
+  window.__seenShim = (typeof window.GM_addStyle === 'function');
+  window.addEventListener('DOMContentLoaded', function () {
+    var report = {
+      seenShimAtParseTime: window.__seenShim,
+      inject: window.__ccmInject || null,
+      marker: window.__ccmMarker || null,
+      styleEl: !!window.__ccmStyleEl,
+      flags: window.__ccmFlags || null
+    };
+    document.getElementById('ccm-report').textContent = JSON.stringify(report, null, 2);
+    console.log('CCM_SELFTEST ' + JSON.stringify(report));
+  });
+
+  // Drive the menu button, because a mounted button that does not actually reach the app is
+  // exactly the failure the last two placements shipped. The click has to come from in here:
+  // the button is web content, so uiautomator has no reliable node to tap, and what needs
+  // proving is the chain click -> bridge -> native menu. The gate then reads the app's own
+  // `CCM_MENU opened=web` line and finds the open dropdown in a uiautomator dump, neither of
+  // which this page can fake.
+  (function () {
+    var tries = 0;
+    var timer = setInterval(function () {
+      var button = document.getElementById('k4y-menu-button');
+      if (button) {
+        clearInterval(timer);
+        var dock = document.getElementById('ccm-mock-dock');
+        var order = Array.prototype.map.call(dock.children, function (child) {
+          return child.id || child.tagName.toLowerCase();
+        }).join('|');
+        // Placement, not just presence: `between=true` is the assertion that the button landed
+        // after the mode control and before the model selector, which is the whole request.
+        var previous = button.previousElementSibling;
+        var next = button.nextElementSibling;
+        console.log('CCM_SELFTEST_MENU order=' + order +
+          ' between=' + (!!previous && previous.id === 'ccm-mock-mode' &&
+            !!next && next.id === 'ccm-mock-model'));
+        button.click();
+        console.log('CCM_SELFTEST_MENU tap=dispatched');
+      } else if (++tries > 50) {
+        clearInterval(timer);
+        console.log('CCM_SELFTEST_MENU tap=absent');
+      }
+    }, 100);
+  })();
+</script>
+</body>
+</html>
